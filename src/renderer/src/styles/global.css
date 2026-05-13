@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* 暗黑模式滚动条 */
+body.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+body.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 阅读区域通用样式 */
+.reader-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.reader-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 40px;
+}
+
+/* PDF 阅读器专用 */
+.pdf-viewer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-canvas-container {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.pdf-canvas-container canvas {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  margin-bottom: 10px;
+}
+
+/* EPUB 阅读器专用 */
+.epub-viewer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.epub-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px 50px;
+  line-height: 1.8;
+}
+
+/* TXT 阅读器专用 */
+.txt-viewer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.txt-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px 50px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  line-height: 1.8;
+  font-family: 'Source Han Serif SC', 'Noto Serif CJK SC', 'STSong', serif;
+}
+
+/* 书架网格 */
+.bookshelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 选中文本的高亮颜色 */
+::selection {
+  background: rgba(22, 119, 255, 0.2);
+}
+
+/* ============ 主题 CSS 变量 ============ */
+
+:root {
+  --reader-bg: #ffffff;
+  --reader-text: #333333;
+  --reader-secondary: #666666;
+  --reader-border: rgba(0, 0, 0, 0.06);
+  --reader-toolbar-bg: #ffffff;
+  --reader-highlight: #ffd666;
+  --reader-accent: #1677ff;
+}
+
+[data-theme='dark'] {
+  --reader-bg: #1e1e1e;
+  --reader-text: #e0e0e0;
+  --reader-secondary: #999999;
+  --reader-border: rgba(255, 255, 255, 0.06);
+  --reader-toolbar-bg: #2d2d2d;
+  --reader-highlight: #d4a017;
+  --reader-accent: #66b3ff;
+}
+
+[data-theme='sepia'] {
+  --reader-bg: #fbf0d9;
+  --reader-text: #5b4636;
+  --reader-secondary: #8b7355;
+  --reader-border: rgba(91, 70, 54, 0.1);
+  --reader-toolbar-bg: #f5e6c8;
+  --reader-highlight: #c9a96e;
+  --reader-accent: #8b6914;
+}
+
+/* ============ 搜索高亮 ============ */
+
+.search-highlight {
+  background: #ffd666;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+[data-theme='dark'] .search-highlight {
+  background: #d4a017;
+}
+
+[data-theme='sepia'] .search-highlight {
+  background: #c9a96e;
+}
+
+/* ============ 阅读区适应页面宽度 ============ */
+
+.reader-content-narrow {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.reader-content-medium {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.reader-content-full {
+  max-width: 100%;
+  margin: 0 auto;
+}
